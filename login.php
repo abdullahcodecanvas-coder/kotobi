@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <!-- الكارت الأول: تسجيل الدخول -->
     <div class="auth-card">
       <div class="auth-icon"><i class="fa-solid fa-book-open-reader"></i></div>
-      <h2>أهلًا بيك في كتابي 👋</h2>
+      <h2>أهلًا بيك في كتابي </h2>
       <p class="auth-sub">مكتبتك الخاصة لبيع وشراء الكتب. سجّل دخولك وكمّل رحلتك مع القراءة.</p>
 
       <?php if ($error) echo "<p class='error-box'>" . htmlspecialchars($error) . "</p>"; ?>
