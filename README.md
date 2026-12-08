@@ -81,8 +81,7 @@ kotobi/
 4. حط فولدر المشروع جوه مجلد `htdocs`.
 5. افتح المتصفح على: `http://localhost/kotobi`
 
-🌐 **النسخة المنشورة:** http://kotobi.infinityfreeapp.com
-
+🌐 **النسخة المنشورة:** https://kotobi.infinityfreeapp.com/login.php
 ## 🗄️ قاعدة البيانات
 
 المشروع بيعتمد على خمس جداول مترابطة:
