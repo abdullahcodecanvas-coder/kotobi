@@ -52,7 +52,7 @@ kotobi/
 2. افتح phpMyAdmin واعمل قاعدة بيانات اسمها kotobi.
 3. استورد ملف قاعدة البيانات.
 4. حط فولدر المشروع جوه htdocs.
-5. افتح http://localhost/kotobi
+5. افتح http://kotobi.infinityfreeapp.com
 
 ## قاعدة البيانات
 
