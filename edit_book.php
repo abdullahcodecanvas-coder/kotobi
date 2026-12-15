@@ -1,14 +1,14 @@
-
 <?php
 session_start();
 require "backend/db.php";
-if (!isset($_SESSION["user_id"])) { header("Location: login.php"); exit; }
+require "backend/auth.php";
+requireAdmin();
 
 $id = (int)($_GET["id"] ?? 0);
-$stmt = $pdo->prepare("SELECT * FROM books WHERE id = ? AND user_id = ?");
-$stmt->execute([$id, $_SESSION["user_id"]]);
+$stmt = $pdo->prepare("SELECT * FROM books WHERE id = ?");
+$stmt->execute([$id]);
 $book = $stmt->fetch(PDO::FETCH_ASSOC);
-if (!$book) { echo "الكتاب مش موجود أو مش بتاعك"; exit; }
+if (!$book) { echo "الكتاب مش موجود"; exit; }
 
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {

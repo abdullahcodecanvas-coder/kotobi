@@ -1,9 +1,9 @@
-
-
 <?php
 session_start();
 require "backend/db.php";
 require "backend/functions.php";
+require "backend/auth.php";
+requireAdmin();
 if (!isset($_SESSION["user_id"])) { header("Location: login.php"); exit; }
 
 $errors = [];

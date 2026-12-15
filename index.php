@@ -4,6 +4,7 @@
 session_start();
 require "backend/db.php";
 require "backend/functions.php";
+require "backend/auth.php";
 if (!isset($_SESSION["user_id"])) { header("Location: login.php"); exit; }
 
 $search = trim($_GET["search"] ?? "");
@@ -33,7 +34,9 @@ $books = getAllBooks($pdo, $search, $category_id);
       <h2>أهلاً <?= htmlspecialchars($_SESSION["user_name"]) ?></h2>
     </div>
     <div class="topbar-actions">
-      <a class="btn" href="add_book.php"><i class="fa-solid fa-plus"></i> إضافة كتاب</a>
+           <?php if (isAdmin()): ?>
+        <a class="btn" href="add_book.php"><i class="fa-solid fa-plus"></i> إضافة كتاب</a>
+      <?php endif; ?>
       <a class="btn btn-outline" href="logout.php"><i class="fa-solid fa-right-from-bracket"></i> خروج</a>
     </div>
   </div>
@@ -70,7 +73,7 @@ $books = getAllBooks($pdo, $search, $category_id);
 
         <div class="book-footer">
           <span class="book-price"><?= $b["price"] ?> جنيه</span>
-          <?php if ($b["user_id"] == $_SESSION["user_id"]): ?>
+          <?php if (isAdmin()): ?>
             <div class="book-actions">
               <a class="act edit" href="edit_book.php?id=<?= $b["id"] ?>" title="تعديل"><i class="fa-solid fa-pen"></i></a>
               <a class="act del" href="delete_book.php?id=<?= $b["id"] ?>" title="حذف" onclick="return confirm('متأكد؟')"><i class="fa-solid fa-trash"></i></a>
